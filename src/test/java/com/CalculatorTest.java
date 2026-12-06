@@ -27,6 +27,14 @@ public class CalculatorTest {
         assertThrows("");
         assertThrows("   ");
 
+        // Проверка арифметического переполнения.
+        assertThrows("2147483647+1");
+        assertThrows("-2147483647-2");
+        assertThrows("100000*100000");
+        assertThrows("2147483648");
+        assertThrows("(-2147483647-1)/-1");
+        assertThrows("-(-2147483647-1)");
+
         System.out.println("All tests passed!");
     }
 

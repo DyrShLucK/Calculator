@@ -10,10 +10,14 @@ public class PostfixEvaluator {
     public int evaluate(List<Token> tokens){
         Deque<Integer> operands = new ArrayDeque<>();
         for(Token token : tokens){
-            if(token.type() == TokenType.NUMBER){
+            if (token.type() == TokenType.NUMBER) {
                 operands.push(Integer.parseInt(token.value()));
-            }else {
-                applyOperator(token.type(), operands);
+            } else {
+                try {
+                    applyOperator(token.type(), operands);
+                } catch (ArithmeticException e) {
+                    throw new IllegalArgumentException("Integer overflow", e);
+                }
             }
         }
         if (operands.size() != 1) {
@@ -31,24 +35,30 @@ public class PostfixEvaluator {
         if(type.getOperandCount() > operands.size()){
             throw new IllegalArgumentException("Not enough operands");
         }
-        if (type == TokenType.NEGATE){
-            operands.push(-operands.pop());
+        if (type == TokenType.NEGATE) {
+            operands.push(Math.negateExact(operands.pop()));
             return;
         }
         int b = operands.pop();
         int a = operands.pop();
 
-        int result = switch (type){
-            case ADD -> a + b;
-            case SUBTRACT -> a - b;
-            case MULTIPLY -> a * b;
+        int result = switch (type) {
+            case ADD -> Math.addExact(a, b);
+            case SUBTRACT -> Math.subtractExact(a, b);
+            case MULTIPLY -> Math.multiplyExact(a, b);
             case DIVIDE -> {
-                if (b == 0){
+                if (b == 0) {
                     throw new IllegalArgumentException("Division by zero");
                 }
-                yield a/b;
+                // Проверяем переполнение при делении.
+                if (a == Integer.MIN_VALUE && b == -1) {
+                    throw new ArithmeticException("Integer overflow");
+                }
+
+                yield a / b;
             }
-            default -> throw new IllegalArgumentException("Unexpected operator: " + type);
+            default -> throw new IllegalArgumentException(
+                    "Unexpected operator: " + type);
         };
         operands.push(result);
     }
