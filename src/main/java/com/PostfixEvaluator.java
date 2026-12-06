@@ -9,9 +9,15 @@ public class PostfixEvaluator {
     //Вычисляем выражение в обратной польской нотации.
     public int evaluate(List<Token> tokens) {
         Deque<Integer> operands = new ArrayDeque<>();
-        for (Token token : tokens) {
+        for (int i = 0; i < tokens.size(); i++) {
+            Token token = tokens.get(i);
             if (token.type() == TokenType.NUMBER) {
-                operands.push(Integer.parseInt(token.value()));
+                if (token.value().equals("2147483648") && i + 1 < tokens.size() && tokens.get(i + 1).type() == TokenType.NEGATE) {
+                    operands.push(Integer.MIN_VALUE);
+                    i++;
+                } else {
+                    operands.push(Integer.parseInt(token.value()));
+                }
             } else {
                 try {
                     applyOperator(token.type(), operands);

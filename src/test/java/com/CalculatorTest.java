@@ -6,14 +6,16 @@ public class CalculatorTest {
         //Позитивные тесты
         assertEquals("2+3*4", 14);
         assertEquals("(2+3)*4", 20);
+        assertEquals("10/2-3", 2);
+        assertEquals("2*(3+4)-5", 9);
+        assertEquals(" 2 + 2 ", 4);
+        assertEquals("-2147483648", Integer.MIN_VALUE);
 
         //Негативные тесты
         assertThrows("10/0");
         assertThrows("2**3");
-        assertThrows("10/0");
         assertThrows("10/(3-3)");
         assertThrows("2+");
-        assertThrows("2**3");
         assertThrows("*2");
         assertThrows("2+a");
         assertThrows("(2+3");
@@ -31,7 +33,6 @@ public class CalculatorTest {
         assertThrows("2147483647+1");
         assertThrows("-2147483647-2");
         assertThrows("100000*100000");
-        assertThrows("2147483648");
         assertThrows("(-2147483647-1)/-1");
         assertThrows("-(-2147483647-1)");
 

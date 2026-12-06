@@ -25,5 +25,6 @@ tasks.check {
 }
 
 tasks.test {
-    enabled = false
+    dependsOn("calculatorTest")
+    failOnNoDiscoveredTests = false
 }
