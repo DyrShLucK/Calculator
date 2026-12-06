@@ -5,15 +5,25 @@ plugins {
 group = "com"
 version = "1.0-SNAPSHOT"
 
-repositories {
-    mavenCentral()
+java {
+    toolchain {
+        languageVersion.set(JavaLanguageVersion.of(17))
+    }
 }
 
-dependencies {
-    testImplementation(platform("org.junit:junit-bom:5.10.0"))
-    testImplementation("org.junit.jupiter:junit-jupiter")
+tasks.register<JavaExec>("calculatorTest") {
+    group = "verification"
+
+    dependsOn(tasks.testClasses)
+
+    classpath = sourceSets["test"].runtimeClasspath
+    mainClass.set("com.CalculatorTest")
+}
+
+tasks.check {
+    dependsOn("calculatorTest")
 }
 
 tasks.test {
-    useJUnitPlatform()
+    enabled = false
 }

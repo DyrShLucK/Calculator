@@ -21,11 +21,11 @@ public class Tokenizer {
                 i++;
                 continue;
             }
-            if(Character.isDigit(ch)){
+            if (Character.isDigit(ch)) {
                 int end = readNumberEnd(input, i);
                 tokens.add(new Token(TokenType.NUMBER, input.substring(i, end)));
                 i = end;
-            }else {
+            } else {
                 tokens.add(readSymbol(ch));
                 i++;
             }
@@ -33,14 +33,14 @@ public class Tokenizer {
         return tokens;
     }
 
-    private int readNumberEnd(String input, int i){
-        while(i < input.length() && Character.isDigit(input.charAt(i))){
+    private int readNumberEnd(String input, int i) {
+        while (i < input.length() && Character.isDigit(input.charAt(i))) {
             i++;
         }
         return i;
     }
 
-    private Token readSymbol(char ch){
+    private Token readSymbol(char ch) {
         TokenType tokenType = switch (ch) {
             case '+' -> TokenType.ADD;
             case '-' -> TokenType.SUBTRACT;

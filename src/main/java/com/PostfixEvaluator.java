@@ -7,9 +7,9 @@ import java.util.List;
 public class PostfixEvaluator {
 
     //Вычисляем выражение в обратной польской нотации.
-    public int evaluate(List<Token> tokens){
+    public int evaluate(List<Token> tokens) {
         Deque<Integer> operands = new ArrayDeque<>();
-        for(Token token : tokens){
+        for (Token token : tokens) {
             if (token.type() == TokenType.NUMBER) {
                 operands.push(Integer.parseInt(token.value()));
             } else {
@@ -28,11 +28,11 @@ public class PostfixEvaluator {
     }
 
     //выполнение самой операции
-    private void applyOperator(TokenType type, Deque<Integer> operands){
+    private void applyOperator(TokenType type, Deque<Integer> operands) {
         if (!type.isOperator()) {
             throw new IllegalArgumentException("Unexpected token: " + type);
         }
-        if(type.getOperandCount() > operands.size()){
+        if (type.getOperandCount() > operands.size()) {
             throw new IllegalArgumentException("Not enough operands");
         }
         if (type == TokenType.NEGATE) {

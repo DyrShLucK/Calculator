@@ -2,7 +2,7 @@ package com;
 
 public enum TokenType {
 
-    NUMBER(0 ,0),
+    NUMBER(0, 0),
     ADD(1, 2),
     SUBTRACT(1, 2),
     MULTIPLY(2, 2),
@@ -14,12 +14,12 @@ public enum TokenType {
     private final int priority;
     private final int operandCount;
 
-    TokenType(int priority, int operandCount){
+    TokenType(int priority, int operandCount) {
         this.priority = priority;
         this.operandCount = operandCount;
     }
 
-    public int getPriority(){
+    public int getPriority() {
         return priority;
     }
 
@@ -27,7 +27,7 @@ public enum TokenType {
         return operandCount;
     }
 
-    public boolean isOperator(){
+    public boolean isOperator() {
         return operandCount > 0;
     }
 }
